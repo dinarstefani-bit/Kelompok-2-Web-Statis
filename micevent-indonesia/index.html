@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MICEvent Indonesia — Pusat informasi dan pendataan event MICE (Meeting, Incentive, Convention, and Exhibition) di seluruh Indonesia dengan prinsip keberlanjutan SDGs.">
+  <title>MICEvent Indonesia — Pusat Informasi Event MICE Indonesia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131D2B'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo">MICEvent Indonesia</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-over Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="Menu navigasi utama" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-logo">MICEvent Indonesia</span>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#hero" class="drawer-link">Beranda &amp; Pencarian</a>
+      <a href="#upcoming-events" class="drawer-link" data-action="show-upcoming">Upcoming Events</a>
+      <a href="#upcoming-events" class="drawer-link" data-action="show-all-events">
+        Event Directory
+        <span class="drawer-badge" id="drawer-event-count">6</span>
+      </a>
+      <a href="#event-news" class="drawer-link">Event News</a>
+      <a href="#sdgs" class="drawer-link">Prinsip SDGs</a>
+      <a href="#add-events" class="drawer-link">Tambah Event</a>
+      <hr class="drawer-divider">
+      <a href="dokumen-kebutuhan.html" class="drawer-link drawer-link-muted">
+        Dokumen Kebutuhan (1 Halaman)
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <p>Pusat informasi &amp; pendataan event MICE dari Sabang sampai Merauke.</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero & Search/Filter Section -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">JELAJAHI EVENT DI INDONESIA</p>
+          <h1 class="hero-title">Temukan event,<br>perluas kesempatan.</h1>
+          <p class="hero-subtitle">
+            Jelajahi konferensi, pameran, dan kegiatan inspiratif. Temukan event yang tepat untuk Anda di seluruh Indonesia.
+          </p>
+
+          <form class="search-bar" id="search-form" role="search">
+            <label for="search-input" class="sr-only">Cari nama atau topik event</label>
+            <input
+              type="search"
+              id="search-input"
+              class="form-control search-input"
+              placeholder="Cari nama atau topik event"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary search-btn">Cari</button>
+          </form>
+
+          <div class="filter-stack" aria-label="Filter pencarian event">
+            <div class="filter-field">
+              <label for="filter-date" class="field-label">Tanggal</label>
+              <div class="select-wrapper">
+                <select id="filter-date" class="form-control form-select">
+                  <option value="">Semua tanggal</option>
+                  <option value="Sedang Berlangsung">Sedang berlangsung</option>
+                  <option value="Akan Datang">Akan datang</option>
+                  <option value="2026-11">November 2026</option>
+                  <option value="2026-12">Desember 2026</option>
+                  <option value="2027-01">Januari 2027</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-location" class="field-label">Lokasi</label>
+              <div class="select-wrapper">
+                <select id="filter-location" class="form-control form-select">
+                  <option value="">Semua lokasi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-type" class="field-label">Jenis event</label>
+              <div class="select-wrapper">
+                <select id="filter-type" class="form-control form-select">
+                  <option value="">Semua jenis</option>
+                  <option value="Meeting">Meeting</option>
+                  <option value="Incentive">Incentive</option>
+                  <option value="Convention">Convention</option>
+                  <option value="Exhibition">Exhibition</option>
+                  <option value="Festival & Forum">Festival &amp; Forum</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-scale" class="field-label">Skala event</label>
+              <div class="select-wrapper">
+                <select id="filter-scale" class="form-control form-select">
+                  <option value="">Semua skala</option>
+                  <option value="Kecil">Kecil (Komunitas &amp; UMKM)</option>
+                  <option value="Menengah">Menengah (Regional)</option>
+                  <option value="Besar">Besar (Nasional &amp; Internasional)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="assets/images/hero-conference.jpg"
+            alt="Suasana ruang konferensi MICE Indonesia dengan ratusan peserta dan panggung utama"
+            width="800"
+            height="540"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events & Event Directory -->
+    <section class="content-section" id="upcoming-events" aria-labelledby="upcoming-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="upcoming-heading">Upcoming Events</h2>
+          <p class="section-subtitle">
+            Agenda pilihan yang akan datang. Temukan dan rencanakan kehadiran Anda.
+          </p>
+        </div>
+
+        <!-- Active Filter Banner (only visible when filters/search/SDG are active) -->
+        <div class="active-filter-bar" id="active-filter-bar" hidden>
+          <p class="active-filter-text" id="active-filter-text"></p>
+          <button type="button" class="btn-link-reset" id="reset-filters-btn">Reset filter</button>
+        </div>
+
+        <div class="cards-grid" id="events-grid" aria-live="polite">
+          <!-- Rendered by js/main.js -->
+        </div>
+
+        <div class="empty-state" id="events-empty" hidden>
+          <h3>Event tidak ditemukan</h3>
+          <p>Belum ada event yang cocok dengan kata kunci atau filter yang dipilih. Coba ubah filter atau tambahkan event baru di bawah.</p>
+          <button type="button" class="btn btn-outline" id="empty-reset-btn">Tampilkan semua event</button>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="text-link" id="toggle-all-events">
+            Lihat semua event &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event News -->
+    <section class="content-section" id="event-news" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="news-heading">Event News</h2>
+          <p class="section-subtitle">
+            Kabar terbaru, tren industri, dan cerita dari dunia event Indonesia.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="news-grid">
+          <!-- Rendered by js/main.js -->
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="text-link" id="toggle-all-news">
+            Lihat semua berita &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SDGs Section -->
+    <section class="content-section" id="sdgs" aria-labelledby="sdgs-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="sdgs-heading">SDGs</h2>
+          <p class="section-subtitle">
+            Bersama menciptakan event yang berdampak dan mendukung pembangunan berkelanjutan.
+          </p>
+        </div>
+
+        <div class="sdg-grid">
+          <article class="sdg-card">
+            <h3 class="sdg-title">Ekonomi</h3>
+            <p class="sdg-desc">
+              Mendorong pertumbuhan UMKM, lapangan kerja, dan ekonomi lokal melalui event.
+            </p>
+            <button type="button" class="text-link sdg-filter-btn" data-sdg="Ekonomi">
+              Jelajahi event &rarr;
+            </button>
+          </article>
+
+          <article class="sdg-card">
+            <h3 class="sdg-title">Sosial</h3>
+            <p class="sdg-desc">
+              Membangun ruang yang inklusif untuk belajar, berkolaborasi, dan berbagi peluang.
+            </p>
+            <button type="button" class="text-link sdg-filter-btn" data-sdg="Sosial">
+              Jelajahi event &rarr;
+            </button>
+          </article>
+
+          <article class="sdg-card">
+            <h3 class="sdg-title">Lingkungan</h3>
+            <p class="sdg-desc">
+              Mengurangi dampak lingkungan melalui praktik penyelenggaraan yang bertanggung jawab.
+            </p>
+            <button type="button" class="text-link sdg-filter-btn" data-sdg="Lingkungan">
+              Jelajahi event &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Events Section -->
+    <section class="content-section add-events-section" id="add-events" aria-labelledby="add-events-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="add-events-heading">Add Events</h2>
+          <p class="section-subtitle">
+            Punya event menarik? Bagikan informasinya agar lebih banyak orang dapat menemukannya.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form id="add-event-form" novalidate>
+            <div class="form-group">
+              <label for="input-name" class="field-label">Nama event</label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                class="form-control"
+                placeholder="Masukkan nama event"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="input-date" class="field-label">Tanggal event</label>
+              <input
+                type="date"
+                id="input-date"
+                name="date"
+                class="form-control"
+                aria-describedby="date-hint"
+                required
+              >
+              <span id="date-hint" class="sr-only">Format tanggal pelaksanaan HH / BB / TTTT</span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-location" class="field-label">Lokasi</label>
+              <input
+                type="text"
+                id="input-location"
+                name="location"
+                class="form-control"
+                placeholder="Venue dan kota penyelenggaraan"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="input-price" class="field-label">Harga</label>
+              <input
+                type="text"
+                id="input-price"
+                name="price"
+                class="form-control"
+                placeholder="Rp / Gratis"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="input-organizer" class="field-label">Penyelenggara</label>
+              <input
+                type="text"
+                id="input-organizer"
+                name="organizer"
+                class="form-control"
+                placeholder="Nama organisasi atau komunitas"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="input-social" class="field-label">Media sosial</label>
+              <input
+                type="text"
+                id="input-social"
+                name="social"
+                class="form-control"
+                placeholder="@akun atau tautan media sosial"
+                required
+              >
+            </div>
+
+            <!-- Collapsible Optional Details to keep default layout 100% faithful to Figma -->
+            <details class="optional-details">
+              <summary class="optional-summary">Detail tambahan (opsional: jenis, skala, SDGs &amp; deskripsi)</summary>
+              <div class="optional-body">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="input-type" class="field-label">Jenis event</label>
+                    <div class="select-wrapper">
+                      <select id="input-type" name="type" class="form-control form-select">
+                        <option value="Convention">Convention</option>
+                        <option value="Exhibition">Exhibition</option>
+                        <option value="Meeting">Meeting</option>
+                        <option value="Incentive">Incentive</option>
+                        <option value="Festival & Forum">Festival &amp; Forum</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="input-scale" class="field-label">Skala event</label>
+                    <div class="select-wrapper">
+                      <select id="input-scale" name="scale" class="form-control form-select">
+                        <option value="Menengah">Menengah (Regional)</option>
+                        <option value="Kecil">Kecil (Komunitas &amp; UMKM)</option>
+                        <option value="Besar">Besar (Nasional &amp; Internasional)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="input-status" class="field-label">Status event</label>
+                    <div class="select-wrapper">
+                      <select id="input-status" name="status" class="form-control form-select">
+                        <option value="Akan Datang">Akan Datang</option>
+                        <option value="Sedang Berlangsung">Sedang Berlangsung</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="input-sdg" class="field-label">Pilar SDGs</label>
+                    <div class="select-wrapper">
+                      <select id="input-sdg" name="sdg" class="form-control form-select">
+                        <option value="Ekonomi">Ekonomi</option>
+                        <option value="Sosial">Sosial</option>
+                        <option value="Lingkungan">Lingkungan</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-description" class="field-label">Deskripsi acara</label>
+                  <textarea
+                    id="input-description"
+                    name="description"
+                    class="form-control form-textarea"
+                    rows="3"
+                    placeholder="Jelaskan ringkasan agenda, pembicara, atau highlight acara"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-extra" class="field-label">Informasi tambahan</label>
+                  <input
+                    type="text"
+                    id="input-extra"
+                    name="extraInfo"
+                    class="form-control"
+                    placeholder="Contoh: Tersedia area ramah lingkungan, sertifikat peserta, booth UMKM"
+                  >
+                </div>
+              </div>
+            </details>
+
+            <p class="form-helper">
+              Informasi event akan ditinjau oleh tim MICEvent Indonesia sebelum ditayangkan.
+            </p>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-block">Kirim event</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <h2 class="footer-logo">MICEvent Indonesia</h2>
+          <p class="footer-desc">
+            Ruang informasi event, berita industri MICE, dan kolaborasi untuk Indonesia yang lebih terhubung.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Kontak</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:halo@micevent.id">halo@micevent.id</a></li>
+            <li><a href="tel:+622155501234">+62 21 5550 1234</a></li>
+            <li>Jakarta, Indonesia</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Media sosial</h3>
+          <ul class="footer-list footer-social-list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Informasi website</h3>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-text-btn" data-info="about">Tentang kami</button></li>
+            <li><button type="button" class="footer-text-btn" data-info="privacy">Kebijakan privasi</button></li>
+            <li><button type="button" class="footer-text-btn" data-info="terms">Syarat dan ketentuan</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MICEvent Indonesia. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Detail & Update Event Modal -->
+  <div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-top-bar">
+        <span class="modal-kicker" id="event-modal-kicker">Detail Event</span>
+        <button type="button" class="icon-btn" data-close-modal="event-modal" aria-label="Tutup dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="event-modal-body">
+        <!-- Rendered dynamically by js/main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Event News Reader Modal -->
+  <div class="modal-backdrop" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-top-bar">
+        <span class="modal-kicker" id="news-modal-kicker">Event News</span>
+        <button type="button" class="icon-btn" data-close-modal="news-modal" aria-label="Tutup dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="news-modal-body">
+        <!-- Rendered dynamically by js/main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal (Tentang Kami / Privasi / Syarat & Ketentuan) -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-top-bar">
+        <span class="modal-kicker">Informasi Website</span>
+        <button type="button" class="icon-btn" data-close-modal="info-modal" aria-label="Tutup dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

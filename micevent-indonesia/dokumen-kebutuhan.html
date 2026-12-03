@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumen Kebutuhan Satu Halaman — MICEvent Indonesia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131D2B'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .doc-wrapper {
+      padding: 40px 0 72px;
+    }
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .doc-paper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      box-shadow: var(--shadow-sm);
+    }
+    .doc-header {
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .doc-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .doc-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .doc-block {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    .doc-block.full-span {
+      grid-column: 1 / -1;
+    }
+    .doc-block h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .doc-block p,
+    .doc-block li {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .doc-block p {
+      margin: 0 0 8px;
+    }
+    .doc-block p:last-child {
+      margin-bottom: 0;
+    }
+    .doc-block ol,
+    .doc-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .doc-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .doc-table th,
+    .doc-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+    .doc-table th {
+      background-color: #EFECE6;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .doc-table td {
+      color: var(--text-secondary);
+    }
+    @media (max-width: 768px) {
+      .doc-paper {
+        padding: 24px 20px;
+      }
+      .doc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media print {
+      .site-header,
+      .doc-toolbar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .doc-wrapper {
+        padding: 0;
+      }
+      .doc-paper {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      .doc-block {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">MICEvent Indonesia</a>
+      <a href="index.html" class="btn btn-outline">Kembali ke Website</a>
+    </div>
+  </header>
+
+  <main class="doc-wrapper">
+    <div class="container">
+      <div class="doc-toolbar">
+        <a href="index.html" class="text-link">&larr; Kembali ke Beranda MICEvent Indonesia</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+
+      <article class="doc-paper">
+        <header class="doc-header">
+          <p class="eyebrow">1.4 TEMPLATE DOKUMEN KEBUTUHAN SATU HALAMAN</p>
+          <h1 class="doc-title">Dokumen Kebutuhan Website — MICEvent Indonesia</h1>
+          <p class="doc-subtitle">
+            Disusun sesuai Draf Buku Ajar Dasar Pengembangan Web (Halaman 243) • Pusat Informasi &amp; Pendataan Event MICE Indonesia Berbasis SDGs.
+          </p>
+        </header>
+
+        <div class="doc-grid">
+          <section class="doc-block">
+            <h2>1. Nama Usaha &amp; Masalah yang Ingin Diselesaikan</h2>
+            <p><strong>Nama Website:</strong> MICEvent Indonesia</p>
+            <p>
+              <strong>Masalah:</strong> Informasi event <em>Meeting, Incentive, Convention, and Exhibition</em> (MICE) di berbagai daerah Indonesia masih tersebar di banyak platform, sehingga masyarakat sulit menemukan informasi lengkap dan terkini, serta penyelenggara (termasuk UMKM dan komunitas) kesulitan mempromosikan dan memperbarui informasi acaranya secara terpusat.
+            </p>
+          </section>
+
+          <section class="doc-block">
+            <h2>2. Persona serta Dasar / Asumsi Penyusunannya</h2>
+            <ul>
+              <li><strong>Pencari Event (Raka, 23, Mahasiswa &amp; Pelaku Usaha Muda):</strong> Butuh pencarian cepat berdasarkan tanggal, lokasi, jenis, dan skala event. <em>Asumsi:</em> mayoritas akses via mobile dan sering tertinggal info karena tersebar di banyak akun media sosial.</li>
+              <li><strong>Penyelenggara Event (Dina, 29, EO Komunitas &amp; UMKM):</strong> Butuh formulir pendaftaran event mandiri dan pembaruan jadwal/harga yang cepat. <em>Asumsi:</em> anggaran promosi terbatas dan detail acara dapat berubah sewaktu-waktu.</li>
+            </ul>
+          </section>
+
+          <section class="doc-block">
+            <h2>3. Tujuan Website &amp; Tindakan Utama Pengguna</h2>
+            <p><strong>Tujuan:</strong> Menyediakan pusat informasi event MICE terintegrasi dari Sabang sampai Merauke, mendukung promosi event skala kecil–besar, dan menerapkan prinsip SDGs (Ekonomi, Sosial, Lingkungan).</p>
+            <p><strong>Tindakan Utama:</strong> (1) Mencari &amp; memfilter event lalu membuka detail dan media sosial penyelenggara; (2) Mendaftarkan event baru &amp; memperbarui data event; (3) Membaca berita &amp; rekap industri di <em>Event News</em>.</p>
+          </section>
+
+          <section class="doc-block">
+            <h2>4. Tiga Kebutuhan Fungsional</h2>
+            <ol>
+              <li><strong>Search &amp; Filter Multi-Kriteria:</strong> Menyaring event berdasarkan nama/topik, tanggal/status, lokasi, jenis MICE, skala event, dan pilar SDGs secara <em>real-time</em>.</li>
+              <li><strong>Event Directory, Detail &amp; Social Media Link:</strong> Menampilkan daftar event lengkap beserta modal detail (9 informasi wajib) dan tautan langsung ke media sosial resmi.</li>
+              <li><strong>Add Event &amp; Update Event:</strong> Penyelenggara dapat menambah event baru dan mengubah informasi event secara mandiri dengan penyimpanan persisten di <code>localStorage</code>.</li>
+            </ol>
+          </section>
+
+          <section class="doc-block">
+            <h2>5. Tiga Kebutuhan Nonfungsional</h2>
+            <ol>
+              <li><strong>Responsivitas &amp; Keterbacaan:</strong> Tampil rapi di Desktop (<code>1440px</code>) dan Mobile (<code>390px</code>) tanpa <em>horizontal scroll</em> serta rasio kontras warna memenuhi WCAG AA.</li>
+              <li><strong>Performa &amp; Deploy Statis:</strong> Dibangun dengan HTML, CSS, dan JS murni sehingga cepat dimuat (&lt; 2 detik) dan langsung siap deploy di GitHub Pages.</li>
+              <li><strong>Usability &amp; Aksesibilitas Dasar:</strong> Validasi formulir yang jelas, navigasi <em>keyboard</em> (<code>Esc</code> menutup modal/drawer), dan label aksesibel pada seluruh elemen input.</li>
+            </ol>
+          </section>
+
+          <section class="doc-block">
+            <h2>6. Daftar Teks, Gambar, dan Kontak</h2>
+            <ul>
+              <li><strong>Teks:</strong> Hero copy, 6+ data event MICE Nusantara, 6 artikel Event News, 3 pilar SDGs, label form Add Events, dan info website di footer.</li>
+              <li><strong>Gambar (lokal):</strong> 1 foto hero konferensi, 3 foto utama Upcoming Events, dan 3 foto utama Event News di <code>assets/images/</code>.</li>
+              <li><strong>Kontak:</strong> <code>halo@micevent.id</code>, <code>+62 21 5550 1234</code>, Jakarta, Indonesia, serta akun Instagram, LinkedIn, dan YouTube.</li>
+            </ul>
+          </section>
+
+          <section class="doc-block">
+            <h2>7. Ruang Lingkup &amp; Fitur yang Tidak Dikerjakan</h2>
+            <p><strong>Dikerjakan:</strong> Homepage, Search &amp; Filter, Event Directory, Event Detail, Add Event, Update Event (<code>localStorage</code>), Social Media Link, Event News, integrasi SDGs, dan halaman dokumen kebutuhan ini.</p>
+            <p><strong>Tidak Dikerjakan (Out-of-Scope):</strong> Pembelian tiket/<em>payment gateway</em>, login/registrasi multi-role berbasis server, serta unggah file gambar ke <em>database backend</em>.</p>
+          </section>
+
+          <section class="doc-block">
+            <h2>8. Kriteria Penerimaan (Acceptance Criteria)</h2>
+            <ol>
+              <li>Seluruh 7 seksi tampil sesuai desain Figma di Desktop dan Mobile tanpa error konsol.</li>
+              <li>Pencarian, 4 filter dropdown, dan 3 tombol filter SDGs menyaring daftar event secara akurat.</li>
+              <li>Modal detail menampilkan seluruh 9 atribut event dan link media sosial aktif.</li>
+              <li>Penambahan event baru dan perubahan via <em>Update Event</em> langsung tampil dan tetap tersimpan setelah halaman di-<em>refresh</em>.</li>
+            </ol>
+          </section>
+
+          <section class="doc-block full-span">
+            <h2>Latihan Kelompok: Mengubah "Website Harus Bagus" Menjadi Kebutuhan yang Dapat Diuji</h2>
+            <p>
+              Kebutuhan <em>"website harus bagus"</em> terlalu subjektif untuk diuji. Di bawah ini adalah konversinya menjadi spesifikasi objektif dan terukur untuk MICEvent Indonesia:
+            </p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Aspek</th>
+                    <th>Kebutuhan Subjektif</th>
+                    <th>Kebutuhan yang Dapat Diuji (Testable)</th>
+                    <th>Metode Pengujian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tata Letak &amp; Responsif</strong></td>
+                    <td>Website rapi dan bagus di semua layar.</td>
+                    <td>Grid 3 kolom pada lebar &ge;1025px, 1 kolom pada lebar 390px, jarak antar elemen seragam, dan <code>0px</code> <em>horizontal overflow</em>.</td>
+                    <td>Inspeksi Chrome DevTools pada <code>1440×900</code> dan <code>390×844</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Keterbacaan &amp; Visual</strong></td>
+                    <td>Warna dan tulisan enak dilihat.</td>
+                    <td>Palet konsisten (<code>#F7F6F2</code>, <code>#FFFFFF</code>, <code>#131D2B</code>), ukuran teks isi minimal <code>14px–16px</code>, dan kontras teks &ge;<code>4.5:1</code> (WCAG AA).</td>
+                    <td>Audit Lighthouse Accessibility &amp; Contrast Checker.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kecepatan &amp; Stabilitas</strong></td>
+                    <td>Website cepat dan lancar.</td>
+                    <td>Waktu muat konten utama (LCP) &lt;<code>2,5 detik</code>, 0 gambar rusak (<code>404</code>), dan 0 error di Browser Console.</td>
+                    <td>Pengujian tab Network &amp; Console DevTools.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kemudahan Penggunaan</strong></td>
+                    <td>Website mudah dipakai pengguna.</td>
+                    <td>Pengguna dapat menemukan event sesuai kota &amp; jenis dalam maksimal <code>3 klik</code> dan mengirim 1 event baru dalam &lt;<code>1 menit</code> dengan umpan balik notifikasi.</td>
+                    <td><em>Usability test</em> ke 3–5 pengguna dengan skenario terukur.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
