@@ -1,7 +1,4 @@
-/* ==========================================================================
-   MICEvent Indonesia — Main Stylesheet
-   Mengacu pada desain Figma MICEvent Indonesia (Desktop 1440px & Mobile 390px)
-   ========================================================================== */
+/* Desktop 1440px & Mobile 390px */
 
 :root {
   --bg-page: #F7F6F2;
@@ -101,9 +98,8 @@ button {
   padding: 0 40px;
 }
 
-/* ==========================================================================
-   Header / Navbar
-   ========================================================================== */
+/* header*/
+
 .site-header {
   position: sticky;
   top: 0;
@@ -158,7 +154,7 @@ button {
   outline-offset: 2px;
 }
 
-/* Slide-over Drawer */
+/* Slide over Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -249,9 +245,7 @@ button {
   margin: 0;
 }
 
-/* ==========================================================================
-   Hero & Search/Filter Section
-   ========================================================================== */
+/* filter/search section */
 .hero-section {
   padding: 56px 0 44px;
 }
@@ -480,9 +474,7 @@ button {
   opacity: 0.72;
 }
 
-/* ==========================================================================
-   Content Sections
-   ========================================================================== */
+/* Content Sections */
 .content-section {
   padding: 44px 0;
 }
@@ -674,9 +666,7 @@ button {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   SDGs Section
-   ========================================================================== */
+/* SDGs Section */
 .sdg-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -718,9 +708,7 @@ button {
   font-size: 0.8125rem;
 }
 
-/* ==========================================================================
-   Add Events Form Card
-   ========================================================================== */
+/* Add Events Form Card */
 .form-card {
   max-width: 676px;
   background-color: var(--bg-surface);
@@ -800,9 +788,7 @@ button {
   font-weight: 500;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/*  Footer */
 .site-footer {
   background-color: var(--bg-dark);
   color: var(--text-inverse);
@@ -880,9 +866,7 @@ button {
   margin: 0;
 }
 
-/* ==========================================================================
-   Modals (Event Detail, Update Event, Event News, Info)
-   ========================================================================== */
+/* Modals (Event Detail, Update Event, Event News, Info)  */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1098,9 +1082,7 @@ button {
   box-shadow: var(--shadow-lg);
 }
 
-/* ==========================================================================
-   Responsive Design (Tablet & Mobile 390px Figma Breakpoint)
-   ========================================================================== */
+/* Responsive Design (Tablet & Mobile 390px Figma Breakpoint) */
 @media (max-width: 1024px) {
   .container {
     padding: 0 28px;
